@@ -1332,6 +1332,8 @@ token sequences, `logprobs`, `top_logprobs`, `truncate_prompt_tokens`, and
 `allowed_token_ids`, and rejects unknown `sampling_params` keys with HTTP `400`.
 `sampling_params.stream_interval` maps to `GenerateRequest.stream_interval` and must be a positive
 32-bit unsigned integer. An omitted or null interval leaves the worker default in effect.
+`sampling_params.max_tokens` must be at least 1. An omitted or null value leaves the worker default
+in effect.
 For text vLLM render bodies, `reasoning_ended` and `reasoning_parser_kwargs.chat_template_kwargs`
 set the engine reasoning gate. Template arguments always use `Struct` (field 2).
 Numbers have the same float64 precision as on vLLM v0.35.0, so large integers may lose precision.

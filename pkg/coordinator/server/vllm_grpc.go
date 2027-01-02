@@ -704,6 +704,10 @@ func applyHTTPSamplingAndKV(pbReq *vllmpb.GenerateRequest, parsed map[string]any
 		if maxToks, ok, err := decodeOptionalUint32Field(sp, reqcommon.FieldMaxTokens); err != nil {
 			return false, err
 		} else if ok {
+			// The worker reads proto3 max_new_tokens 0 as unset and applies its default limit.
+			if maxToks == 0 {
+				return false, errors.New("sampling_params.max_tokens must be at least 1")
+			}
 			stopping.MaxNewTokens = maxToks
 			hasStopping = true
 		}
